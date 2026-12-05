@@ -1,68 +1,96 @@
 <p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
-# Vector Explorer
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-oscuro.webp">
+  <img src="docs/hero-claro.webp" width="100%" alt="Embedding Projector de TensorBoard mostrando una nube de embeddings en 3D">
+</picture>
+
+<h1 align="center">Vector Explorer</h1>
+
+<p align="center">Extrae los embeddings del vocabulario completo de un modelo de lenguaje y explóralos en 3D con TensorBoard.</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue?style=flat-square" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/PyTorch-Transformers-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch y Transformers">
+  <img src="https://img.shields.io/badge/TensorBoard-Projector-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorBoard">
+</p>
+
+## Qué es
 
 Vector Explorer es una herramienta interactiva que permite explorar y visualizar embeddings de modelos de procesamiento de lenguaje natural (NLP). La aplicación facilita la extracción de embeddings del vocabulario completo de diferentes modelos y su visualización en TensorBoard.
 
-## 🎯 Propósitos y Casos de Uso
+### Para qué sirve
 
-Esta herramienta puede ser especialmente útil para:
+| Ámbito | Usos |
+|:--|:--|
+| Investigación y análisis | Explorar relaciones semánticas entre palabras y conceptos, comparar modelos de embeddings y su calidad, identificar posibles sesgos, estudiar relaciones léxicas y campos semánticos. |
+| Desarrollo | Elegir el modelo más adecuado para tu aplicación, analizar y mejorar representaciones vectoriales, mejorar chatbots y búsquedas semánticas. |
+| Educación | Enseñar qué son los embeddings, mostrar cómo se relacionan las palabras en el espacio vectorial, experimentar con distintos modelos y generar visualizaciones para documentación y presentaciones. |
 
-### Investigación y Análisis
+## Características
 
-- **Análisis Semántico**: Explorar relaciones semánticas entre palabras y conceptos
-- **Evaluación de Modelos**: Comparar diferentes modelos de embeddings y su calidad
-- **Análisis de Sesgos**: Identificar posibles sesgos en los modelos de lenguaje
-- **Investigación Lingüística**: Estudiar relaciones léxicas y campos semánticos
+- **Extracción de embeddings** del vocabulario completo de modelos preentrenados de Hugging Face. El menú ofrece cuatro:
 
-### Desarrollo y Aplicaciones
+  | Modelo | Descripción |
+  |:--|:--|
+  | `sentence-transformers/all-MiniLM-L6-v2` | Ligero (80 MB), optimizado para embeddings. Es el modelo por defecto en `config/config.json`. |
+  | `BAAI/bge-small-en-v1.5` | Pequeño (120 MB) con gran rendimiento. |
+  | `intfloat/multilingual-e5-small` | Multilingüe pequeño (140 MB). |
+  | `thenlper/gte-small` | General Text Embeddings pequeño (170 MB). |
 
-- **Selección de Modelos**: Ayuda a elegir el modelo más adecuado para tu aplicación
-- **Optimización de Embeddings**: Analizar y mejorar representaciones vectoriales
-- **Desarrollo de Chatbots**: Mejorar sistemas de procesamiento de lenguaje natural
-- **Sistemas de Búsqueda**: Implementar búsquedas semánticas más precisas
+- **Visualización interactiva** con el Embedding Projector de TensorBoard: ver los embeddings en 3D, buscar palabras concretas, analizar relaciones semánticas y explorar grupos de palabras parecidas.
+- **Menú interactivo** en la terminal para extraer o visualizar sin recordar órdenes.
 
-### Educación y Visualización
+![Ejemplo de visualización de embeddings](src/example.PNG)
 
-- **Enseñanza de NLP**: Herramienta didáctica para entender embeddings
-- **Demostración Visual**: Mostrar cómo las palabras se relacionan en el espacio vectorial
-- **Experimentación**: Facilitar la experimentación con diferentes modelos
-- **Documentación**: Generar visualizaciones para documentación y presentaciones
+## Empezar
 
-## 🌟 Características
+Requisitos: Python 3.11 o superior. Las dependencias (PyTorch, Transformers, TensorFlow y TensorBoard, entre otras) están en `requirements.txt`.
 
-- **Extracción de Embeddings**: Permite extraer embeddings del vocabulario completo de diferentes modelos preentrenados.
-- **Visualización Interactiva**: Integración con TensorBoard para visualizar los embeddings en un espacio tridimensional.
-- **Interfaz CLI Amigable**: Interfaz de línea de comandos interactiva para facilitar el uso.
+```bash
+git clone https://github.com/virtuanista/vector-explorer.git
+cd vector-explorer
+python -m venv territory
+.\territory\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
 
-## 👀 Vídeo recomendado
+El entorno se llama `territory` porque es donde lo buscan `lanzar_tensorboard.bat` y el arranque de TensorBoard en Windows (y la carpeta ya está en `.gitignore`). Con otro nombre, `main.py` funciona si el entorno está activado, pero `lanzar_tensorboard.bat` no lo encontrará.
 
-- [DotCSV - ¿Qué es Word2Vec? (YouTube)](https://youtu.be/RkYuH_K7Fx4)
+En el menú eliges una opción:
 
-## 📄 Paper original de Word2Vec
+- **Extraer embeddings:** extrae los embeddings del vocabulario completo del modelo seleccionado, abre TensorBoard y cierra el programa.
+- **Visualizar embeddings existentes:** abre TensorBoard con los embeddings extraídos antes.
+- **Salir:** cierra la aplicación.
 
-- [Word2Vec: Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)](https://arxiv.org/pdf/1301.3781)
+TensorBoard abre el navegador en http://localhost:6006/#projector. En Windows también puedes lanzarlo con `lanzar_tensorboard.bat`.
 
-## 🛠️ Estructura del Proyecto
+## Cómo funciona
+
+```text
+main.py ──► menú (src/cli) ──► modelo de Hugging Face (src/models) ──► embeddings_output/ ──► TensorBoard (src/utils)
+```
 
 ```
 vector-explorer/
 ├── config/
-│   └── config.json          # Configuración del proyecto
+│   └── config.json          # Configuración: modelo por defecto, carpeta de salida y puerto
 ├── embeddings_output/       # Se crea al extraer: aquí se guardan los embeddings
-│   ├── metadata.tsv
-│   ├── projector_config.pbtxt
-│   └── tensor.tsv
+│   ├── metadata.tsv         # Los tokens correspondientes
+│   ├── projector_config.pbtxt  # Configuración para TensorBoard
+│   └── tensor.tsv           # Los vectores de embeddings
 ├── main.py                  # Menú principal
-├── extract_embeddings.py    # Extracción de embeddings
+├── extract_embeddings.py    # Punto de entrada antiguo: no funciona con el código actual, usa main.py
 ├── lanzar_tensorboard.bat   # Abre TensorBoard en Windows
 ├── scripts/
-│   └── extract_tsv.py       # Exporta a TSV
+│   └── extract_tsv.py       # Exportación a TSV desde texto (desactualizado: no funciona con el código actual)
 ├── src/
 │   ├── cli/
 │   │   └── interactive.py   # Interfaz de línea de comandos
 │   ├── models/
-│   │   ├── embedding_writer.py  # Gestión de escritura de embeddings
+│   │   ├── embedding_writer.py  # Escritura de embeddings
 │   │   └── model_manager.py     # Gestión de modelos
 │   └── utils/
 │       ├── config.py        # Utilidades de configuración
@@ -70,96 +98,17 @@ vector-explorer/
 └── requirements.txt         # Dependencias del proyecto
 ```
 
-## 📋 Requisitos
+### Para saber más
 
-- Python 3.11 o superior
-- TensorFlow y TensorBoard
-- PyTorch
-- Transformers (Hugging Face)
+- Vídeo: [DotCSV - ¿Qué es Word2Vec? (YouTube)](https://youtu.be/RkYuH_K7Fx4)
+- Paper original: [Word2Vec: Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)](https://arxiv.org/pdf/1301.3781)
+- Wiki del proyecto: [DeepWiki](https://deepwiki.com/virtuanista/vector-explorer)
+- ¿Dudas o ayuda? Podemos conectar en [LinkedIn](https://www.linkedin.com/in/virtuanista/).
 
-## 🚀 Instalación
+## Licencia
 
-1. Clonar el repositorio:
+[MIT](LICENSE) © 2025 Pepe Alvar
 
-```bash
-git clone https://github.com/virtuanista/vector-explorer.git
-cd vector-explorer
-```
+---
 
-2. Crear un entorno virtual (recomendado):
-
-```bash
-python -m venv myenv
-```
-
-3. Instalar dependencias:
-
-```bash
-pip install -r requirements.txt
-```
-
-## 💻 Uso
-
-1. Activar el entorno virtual:
-
-```bash
-.\myenv\Scripts\activate
-```
-
-2. Ejecutar la aplicación:
-
-```bash
-python main.py
-```
-
-3. Seleccionar una opción del menú:
-   - **Extraer embeddings**: Extrae los embeddings del vocabulario completo del modelo seleccionado
-   - **Visualizar embeddings existentes**: Abre TensorBoard para visualizar embeddings previamente extraídos
-   - **Salir**: Cierra la aplicación
-
-## 📊 Visualización de Embeddings
-
-Después de extraer los embeddings, TensorBoard se iniciará automáticamente. Puedes acceder a la visualización en:
-
-```
-http://localhost:6006
-```
-
-En TensorBoard podrás:
-
-- Visualizar los embeddings en 3D
-- Buscar palabras específicas
-- Analizar relaciones semánticas entre palabras
-- Explorar clusters de palabras similares
-
-![Ejemplo de visualización de embeddings](src/example.PNG)
-
-## 📁 Archivos Generados
-
-- **tensor.tsv**: Contiene los vectores de embeddings
-- **metadata.tsv**: Contiene los tokens correspondientes
-- **projector_config.pbtxt**: Configuración para TensorBoard
-
-## 📬 Contacto
-
-- Si tienes alguna duda, o necesitas ayuda, podemos conectar en [Linkedin](https://www.linkedin.com/in/virtuanista/).
-- Si quieres compartir el proyecto: [https://github.com/virtuanista/vector-explorer](https://github.com/virtuanista/vector-explorer)
-- Wiki [Enlace directo](https://deepwiki.com/virtuanista/vector-explorer).
-
-## 📄 Licencia
-
-<p align="center">
-	Repositorio generado por <a href="https://github.com/virtuanista" target="_blank">virtu 🎣</a>
-</p>
-
-<p align="center">
-	<img src="https://open.soniditos.com/cat_footer.svg" />
-</p>
-
-<p align="center">
-	Copyright © 2025
-</p>
-
-<p align="center">
-	<a href="LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=MIT&logoColor=d9e0ee&colorA=363a4f&colorB=b7bdf8"/></a>
-</p>
+<p align="center">Hecho por <a href="https://github.com/virtuanista">Pepe Alvar</a></p>

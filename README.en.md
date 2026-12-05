@@ -1,68 +1,96 @@
 <p align="center"><a href="README.md">Español</a> · <b>English</b></p>
 
-# Vector Explorer
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-oscuro.webp">
+  <img src="docs/hero-claro.webp" width="100%" alt="TensorBoard Embedding Projector showing a 3D cloud of embeddings">
+</picture>
+
+<h1 align="center">Vector Explorer</h1>
+
+<p align="center">Extract the embeddings of a language model's full vocabulary and explore them in 3D with TensorBoard.</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/PyTorch-Transformers-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch and Transformers">
+  <img src="https://img.shields.io/badge/TensorBoard-Projector-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorBoard">
+</p>
+
+## What it is
 
 Vector Explorer is an interactive tool for exploring and visualizing embeddings from natural language processing (NLP) models. The application makes it easy to extract embeddings for the full vocabulary of different models and visualize them in TensorBoard.
 
-## 🎯 Purpose and Use Cases
+### What it is for
 
-This tool can be especially useful for:
+| Area | Uses |
+|:--|:--|
+| Research and analysis | Explore semantic relationships between words and concepts, compare embedding models and their quality, identify possible biases, study lexical relationships and semantic fields. |
+| Development | Choose the most suitable model for your application, analyze and improve vector representations, improve chatbots and semantic search. |
+| Education | Teach what embeddings are, show how words relate in vector space, experiment with different models and produce visuals for documentation and presentations. |
 
-### Research and Analysis
+## Features
 
-- **Semantic Analysis**: Explore semantic relationships between words and concepts
-- **Model Evaluation**: Compare different embedding models and their quality
-- **Bias Analysis**: Identify possible biases in language models
-- **Linguistic Research**: Study lexical relationships and semantic fields
+- **Embedding extraction** for the full vocabulary of pretrained Hugging Face models. The menu offers four:
 
-### Development and Applications
+  | Model | Description |
+  |:--|:--|
+  | `sentence-transformers/all-MiniLM-L6-v2` | Lightweight (80 MB), optimized for embeddings. The default model in `config/config.json`. |
+  | `BAAI/bge-small-en-v1.5` | Small (120 MB) with strong performance. |
+  | `intfloat/multilingual-e5-small` | Small multilingual model (140 MB). |
+  | `thenlper/gte-small` | Small General Text Embeddings model (170 MB). |
 
-- **Model Selection**: Helps you choose the most suitable model for your application
-- **Embedding Optimization**: Analyze and improve vector representations
-- **Chatbot Development**: Improve natural language processing systems
-- **Search Systems**: Implement more accurate semantic searches
+- **Interactive visualization** with TensorBoard's Embedding Projector: view the embeddings in 3D, search for specific words, analyze semantic relationships and explore clusters of similar words.
+- **Interactive terminal menu** to extract or visualize without remembering commands.
 
-### Education and Visualization
+![Example of embedding visualization](src/example.PNG)
 
-- **Teaching NLP**: A teaching tool for understanding embeddings
-- **Visual Demonstration**: Show how words relate to each other in vector space
-- **Experimentation**: Make it easier to experiment with different models
-- **Documentation**: Generate visualizations for documentation and presentations
+## Getting started
 
-## 🌟 Features
+Requirements: Python 3.11 or later. The dependencies (PyTorch, Transformers, TensorFlow and TensorBoard, among others) are in `requirements.txt`.
 
-- **Embedding Extraction**: Extracts embeddings for the full vocabulary of different pretrained models.
-- **Interactive Visualization**: TensorBoard integration to visualize the embeddings in three-dimensional space.
-- **Friendly CLI**: Interactive command-line interface for ease of use.
+```bash
+git clone https://github.com/virtuanista/vector-explorer.git
+cd vector-explorer
+python -m venv territory
+.\territory\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
 
-## 👀 Recommended video
+The environment is called `territory` because that is where `lanzar_tensorboard.bat` and the TensorBoard launcher on Windows look for it (and the folder is already in `.gitignore`). With another name, `main.py` works as long as the environment is activated, but `lanzar_tensorboard.bat` will not find it.
 
-- [DotCSV - ¿Qué es Word2Vec? (YouTube)](https://youtu.be/RkYuH_K7Fx4) (in Spanish)
+The menu (in Spanish) offers:
 
-## 📄 Original Word2Vec paper
+- **Extraer embeddings** (Extract embeddings): extracts the embeddings of the full vocabulary of the selected model, opens TensorBoard and exits the program.
+- **Visualizar embeddings existentes** (Visualize existing embeddings): opens TensorBoard with previously extracted embeddings.
+- **Salir** (Exit): closes the application.
 
-- [Word2Vec: Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)](https://arxiv.org/pdf/1301.3781)
+TensorBoard opens the browser at http://localhost:6006/#projector. On Windows you can also start it with `lanzar_tensorboard.bat`.
 
-## 🛠️ Project Structure
+## How it works
+
+```text
+main.py ──► menu (src/cli) ──► Hugging Face model (src/models) ──► embeddings_output/ ──► TensorBoard (src/utils)
+```
 
 ```
 vector-explorer/
 ├── config/
-│   └── config.json          # Project configuration
-├── embeddings_output/       # Created on extraction: embeddings are saved here
-│   ├── metadata.tsv
-│   ├── projector_config.pbtxt
-│   └── tensor.tsv
+│   └── config.json          # Configuration: default model, output folder and port
+├── embeddings_output/       # Created on extraction: the embeddings are saved here
+│   ├── metadata.tsv         # The corresponding tokens
+│   ├── projector_config.pbtxt  # TensorBoard configuration
+│   └── tensor.tsv           # The embedding vectors
 ├── main.py                  # Main menu
-├── extract_embeddings.py    # Embedding extraction
+├── extract_embeddings.py    # Old entry point: does not work with the current code, use main.py
 ├── lanzar_tensorboard.bat   # Opens TensorBoard on Windows
 ├── scripts/
-│   └── extract_tsv.py       # Exports to TSV
+│   └── extract_tsv.py       # TSV export from text (outdated: does not work with the current code)
 ├── src/
 │   ├── cli/
 │   │   └── interactive.py   # Command-line interface
 │   ├── models/
-│   │   ├── embedding_writer.py  # Embedding writing management
+│   │   ├── embedding_writer.py  # Embedding writing
 │   │   └── model_manager.py     # Model management
 │   └── utils/
 │       ├── config.py        # Configuration utilities
@@ -70,96 +98,17 @@ vector-explorer/
 └── requirements.txt         # Project dependencies
 ```
 
-## 📋 Requirements
+### Learn more
 
-- Python 3.11 or later
-- TensorFlow and TensorBoard
-- PyTorch
-- Transformers (Hugging Face)
+- Video: [DotCSV - ¿Qué es Word2Vec? (YouTube, in Spanish)](https://youtu.be/RkYuH_K7Fx4)
+- Original paper: [Word2Vec: Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)](https://arxiv.org/pdf/1301.3781)
+- Project wiki: [DeepWiki](https://deepwiki.com/virtuanista/vector-explorer)
+- Questions or need help? We can connect on [LinkedIn](https://www.linkedin.com/in/virtuanista/).
 
-## 🚀 Installation
+## License
 
-1. Clone the repository:
+[MIT](LICENSE) © 2025 Pepe Alvar
 
-```bash
-git clone https://github.com/virtuanista/vector-explorer.git
-cd vector-explorer
-```
+---
 
-2. Create a virtual environment (recommended):
-
-```bash
-python -m venv myenv
-```
-
-3. Install the dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-## 💻 Usage
-
-1. Activate the virtual environment:
-
-```bash
-.\myenv\Scripts\activate
-```
-
-2. Run the application:
-
-```bash
-python main.py
-```
-
-3. Select a menu option:
-   - **Extraer embeddings** (Extract embeddings): Extracts the embeddings for the full vocabulary of the selected model
-   - **Visualizar embeddings existentes** (Visualize existing embeddings): Opens TensorBoard to visualize previously extracted embeddings
-   - **Salir** (Exit): Closes the application
-
-## 📊 Visualizing Embeddings
-
-After extracting the embeddings, TensorBoard starts automatically. You can access the visualization at:
-
-```
-http://localhost:6006
-```
-
-In TensorBoard you can:
-
-- View the embeddings in 3D
-- Search for specific words
-- Analyze semantic relationships between words
-- Explore clusters of similar words
-
-![Example of embedding visualization](src/example.PNG)
-
-## 📁 Generated Files
-
-- **tensor.tsv**: Contains the embedding vectors
-- **metadata.tsv**: Contains the corresponding tokens
-- **projector_config.pbtxt**: TensorBoard configuration
-
-## 📬 Contact
-
-- If you have any questions or need help, we can connect on [Linkedin](https://www.linkedin.com/in/virtuanista/).
-- If you want to share the project: [https://github.com/virtuanista/vector-explorer](https://github.com/virtuanista/vector-explorer)
-- Wiki [Direct link](https://deepwiki.com/virtuanista/vector-explorer).
-
-## 📄 License
-
-<p align="center">
-	Repository made by <a href="https://github.com/virtuanista" target="_blank">virtu 🎣</a>
-</p>
-
-<p align="center">
-	<img src="https://open.soniditos.com/cat_footer.svg" />
-</p>
-
-<p align="center">
-	Copyright © 2025
-</p>
-
-<p align="center">
-	<a href="LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=MIT&logoColor=d9e0ee&colorA=363a4f&colorB=b7bdf8"/></a>
-</p>
+<p align="center">Made by <a href="https://github.com/virtuanista">Pepe Alvar</a></p>
