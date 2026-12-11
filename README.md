@@ -1,9 +1,6 @@
 <p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-oscuro.webp">
-  <img src="docs/hero-claro.webp" width="100%" alt="Embedding Projector de TensorBoard mostrando una nube de embeddings en 3D">
-</picture>
+<img src="docs/hero.webp" width="100%" alt="Embedding Projector de TensorBoard mostrando una nube de embeddings en 3D">
 
 <h1 align="center">Vector Explorer</h1>
 
@@ -111,4 +108,4 @@ vector-explorer/
 
 ---
 
-<p align="center">Hecho por <a href="https://github.com/virtuanista">Pepe Alvar</a></p>
+<p align="center">Hecho por <a href="https://github.com/virtuanista">Pepe Alvar</a> · <a href="https://virtuanista.github.io/">Portafolio</a> · <a href="https://virtuanista.github.io/p/vector/">Ficha del proyecto</a></p>
